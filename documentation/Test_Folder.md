@@ -87,24 +87,47 @@ TC-50| Responsive admin page| Admin interface adapts to mobile screens| NOT RUN
 TC-51| Empty booking state| Appropriate empty-state message appears| NOT RUN
 TC-52| Browser refresh| Application continues to load correctly| NOT RUN
 
-8. Testing Summary
+8. Automated Testing
 
-The following results reflect the current verification status:
+Automated business-rule tests were executed using Vitest.
 
-- Confirmed passed test cases: 27
-- Not yet executed or verified: 25
-- Total documented test cases: 52
+Test| Description| Result
+1| Accepts a valid ticket quantity| PASS
+2| Rejects zero, negative and fractional quantities| PASS
+3| Rejects booking quantities exceeding available seats| PASS
+4| Allows cancellation before the event starts| PASS
+5| Rejects cancellation after the event starts| PASS
+6| Prevents duplicate cancellation| PASS
 
-9. Testing Limitations
+Automated test results:
 
-- Automated test execution has not been completed.
-- Cross-browser testing has not been completed.
+- Total automated tests: 6
+- Passed: 6
+- Failed: 0
+
+9. Testing Summary
+
+The current verification results are:
+
+- Manual test cases passed: 31
+- Manual test cases not executed or verified: 21
+- Total documented manual test cases: 52
+- Automated business-rule tests passed: 6
+- Automated business-rule tests failed: 0
+
+Manual functional testing covered the main user and administrator workflows. Automated testing covered selected ticket-booking and cancellation business rules.
+
+10. Testing Limitations
+
+
 - Performance and load testing have not been completed.
-- Security testing beyond the verified authentication and authorization workflows requires further execution.
-- Some negative test scenarios remain pending.
+- Comprehensive security testing has not been completed.
+- The QR code contains a booking identifier; it has not been tested as a real-world entry validation system.
 
-10. Conclusion
+11. Conclusion
 
-Manual testing verified the main EVENTORA workflows, including user registration, login, event discovery, search, filtering, sorting, ticket booking, cancellation, seat restoration, digital QR ticket generation, ticket download, and administrator event creation.
+Testing verified the main EVENTORA workflows, including user authentication, event discovery, search, filtering, sorting, ticket booking, cancellation, seat restoration, digital QR ticket generation, ticket download and administrator event creation.
 
-Additional negative, security, database, and compatibility tests have been documented for further verification.
+Six automated business-rule tests also passed successfully using Vitest.
+
+Further testing is required for complete API integration, security, performance and cross-browser coverage.

@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(USER)
+  bookings     Booking[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Event {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  name        String
+  description String?
+  venue       String
+  category    String
+  date        DateTime
+  price       Decimal   @db.Decimal(10, 2)
+  totalSeats  Int
+  seatsAvailable Int
+  bookings    Booking[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Booking {
+  id           String        @id @default(cuid())
+  userId       String
+  eventId      String
+  quantity     Int
+  totalPrice   Decimal       @db.Decimal(10, 2)
+  status       BookingStatus @default(CONFIRMED)
+  bookedAt     DateTime      @default(now())
+  cancelledAt  DateTime?
+  user         User          @relation(fields: [userId], references: [id])
+  event        Event         @relation(fields: [eventId], references: [id])
+
+  @@index([userId])
+  @@index([eventId])
+}
